@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ post.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a href="{{ url_for('index') }}">← Home</a>
+  <div class="post">
+    <h2>{{ post.title }}</h2>
+    <p><em>{{ post.date }}</em></p>
+    <p>{{ post.content }}</p>
+  </div>
+</body>
+</html>

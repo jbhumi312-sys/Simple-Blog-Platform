@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flask Blog Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Flask Blog</h1>
+  <a href="{{ url_for('new_post') }}">Create New Post</a>
+  <div id="posts">
+    {% for post in posts %}
+      <div class="post">
+        <a href="{{ url_for('post_view', id=post['id']) }}"><h3>{{ post['title'] }}</h3></a>
+        <p><em>{{ post['date'] }}</em></p>
+        <p>{{ post['content'][:100] }}{% if post['content']|length > 100 %}...{% endif %}</p>
+      </div>
+    {% else %}
+      <p>No posts yet.</p>
+    {% endfor %}
+  </div>
+</body>
+</html>
